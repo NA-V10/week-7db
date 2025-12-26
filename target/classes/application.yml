@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ecommerce-backend
+  
+  datasource:
+    url: jdbc:h2:mem:ecommerce_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    defer-datasource-initialization: true
+    open-in-view: false
+  
+  # Disable Flyway for simple H2 run, let Hibernate create schema
+  flyway:
+    enabled: false
+
+  # Seed data automatically
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:db/migration/V2__seed_data.sql
+
+logging:
+  level:
+    root: INFO
+    com.ecommerce: INFO
+    org.hibernate.SQL: INFO
